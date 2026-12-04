@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
+      PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
       VERSION_NAME: 1.0.${{ github.run_number }}
       VERSION_CODE: ${{ github.run_number }}
     steps:
@@ -98,6 +99,17 @@ jobs:
         with:
           name: zikir-app-v${{ env.VERSION_NAME }}
           path: dist/*
+
+      - name: In Play Store hochladen (interner Test)
+        if: env.SIGNED == 'play' && env.PLAY_JSON != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: de.zikir.zikir_app
+          releaseFiles: dist/zikir-app-v${{ env.VERSION_NAME }}.aab
+          releaseName: ${{ env.VERSION_NAME }}
+          track: internal
+          status: completed
 
       - name: Als Release veröffentlichen
         uses: softprops/action-gh-release@v2
