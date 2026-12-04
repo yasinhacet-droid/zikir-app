@@ -3,9 +3,9 @@
 Android-App (iPhone als Web-App) zum Zählen von Zikir. Ohne Login, alle Daten bleiben auf dem Gerät.
 
 ## Funktionen
-- 9 vordefinierte Zikir mit arabischem Text, Umschrift, deutscher Bedeutung und Zielanzahl
+- 11 vordefinierte Zikir mit arabischem Text, Umschrift, deutscher Bedeutung und Zielanzahl
 - Antippen zum Zählen, goldener Fortschrittsring, Fortschrittsbalken in der Übersicht
-- Wischen zwischen Zikir, „Weiter“-Button nach Erreichen des Ziels (z. B. 33/33/34)
+- Wischen zwischen Zikir, „Weiter“-Button nach Erreichen des Ziels (Tesbihat: 66 Ya Allah, 11 Salawat, 33/33/33)
 - −1 (Vertipper korrigieren), Reset einzeln und gesamt (mit Rückfrage)
 - Vibration beim Tippen (stärker bei Zielerreichung), ein-/ausschaltbar
 - Zählerstände bleiben nach App-Neustart erhalten

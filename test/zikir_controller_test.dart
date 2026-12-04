@@ -45,6 +45,22 @@ void main() {
     expect(second.countOf(z), 2);
   });
 
+  test('Tesbihat-Reihenfolge: 66 / 11 / 33 / 33 / 33', () {
+    final start = kZikirList.take(5).map((z) => '${z.id}:${z.target}');
+    expect(start, [
+      'ya_allah:66',
+      'salawat_sayyidina:11',
+      'subhanallah:33',
+      'alhamdulillah:33',
+      'allahu_akbar:33',
+    ]);
+  });
+
+  test('Alle IDs sind eindeutig', () {
+    final ids = kZikirList.map((z) => z.id).toList();
+    expect(ids.toSet().length, ids.length);
+  });
+
   test('Alle zurücksetzen', () async {
     final c = await createController();
     for (final z in kZikirList) {

@@ -2,9 +2,27 @@ import '../models/zikir.dart';
 
 /// Vordefinierte Zikir.
 ///
+/// Die Reihenfolge ist auch die Reihenfolge beim Durchgehen mit „Weiter“.
+/// Tesbihat-Ablauf: 66 Ya Allah → 11 Salawat → 33 Subhanallah →
+/// 33 Alhamdulillah → 33 Allahu Akbar.
+///
 /// Neuen Zikir hinzufügen: einfach einen weiteren Eintrag anhängen
 /// und eine neue, eindeutige `id` vergeben.
 const List<Zikir> kZikirList = [
+  Zikir(
+    id: 'ya_allah',
+    arabic: 'يَا اللَّهُ',
+    transliteration: 'Ya Allah',
+    meaning: 'O Allah',
+    target: 66,
+  ),
+  Zikir(
+    id: 'salawat_sayyidina',
+    arabic: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ',
+    transliteration: 'Allahumma salli ala sayyidina Muhammad',
+    meaning: 'O Allah, segne unseren Herrn Muhammad',
+    target: 11,
+  ),
   Zikir(
     id: 'subhanallah',
     arabic: 'سُبْحَانَ اللَّهِ',
@@ -24,7 +42,7 @@ const List<Zikir> kZikirList = [
     arabic: 'اللَّهُ أَكْبَرُ',
     transliteration: 'Allahu Akbar',
     meaning: 'Allah ist der Größte',
-    target: 34,
+    target: 33,
   ),
   Zikir(
     id: 'la_ilaha_illallah',
