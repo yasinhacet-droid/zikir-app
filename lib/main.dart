@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'data/dua_data.dart';
 import 'data/zikir_data.dart';
 import 'screens/home_screen.dart';
 import 'services/storage_service.dart';
@@ -11,7 +12,11 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final storage = await StorageService.create();
-  final controller = ZikirController(storage: storage, items: kZikirList);
+  final controller = ZikirController(
+    storage: storage,
+    items: kZikirList,
+    duas: kDuaList,
+  );
 
   runApp(ZikirApp(controller: controller));
 }

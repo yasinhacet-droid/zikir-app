@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zikir_app/data/dua_data.dart';
 import 'package:zikir_app/data/zikir_data.dart';
 import 'package:zikir_app/services/storage_service.dart';
 import 'package:zikir_app/state/zikir_controller.dart';
@@ -9,7 +10,11 @@ void main() {
 
   Future<ZikirController> createController() async {
     final storage = await StorageService.create();
-    final controller = ZikirController(storage: storage, items: kZikirList);
+    final controller = ZikirController(
+      storage: storage,
+      items: kZikirList,
+      duas: kDuaList,
+    );
     controller.setVibration(false);
     return controller;
   }
@@ -61,12 +66,44 @@ void main() {
     expect(ids.toSet().length, ids.length);
   });
 
-  test('Alle zurücksetzen', () async {
+  test('Alle zurücksetzen (Zikir und Gebete)', () async {
     final c = await createController();
     for (final z in kZikirList) {
       c.increment(z);
     }
+    final dua = kDuaList.firstWhere((d) => d.hasCounter);
+    c.incrementDua(dua);
     c.resetAll();
     expect(c.totalCount, 0);
+    expect(c.duaCountOf(dua), 0);
+  });
+
+  test('Gebete: Sübhaneke ohne Zähler, İsm-i Azam mit 11', () {
+    final byId = {for (final d in kDuaList) d.id: d};
+    expect(byId['subhaneke']!.hasCounter, isFalse);
+    expect(byId['ismi_azam_mennan']!.target, 11);
+    expect(byId['ismi_azam_ehad']!.target, 11);
+    final ids = kDuaList.map((d) => d.id).toList();
+    expect(ids.toSet().length, ids.length);
+  });
+
+  test('Gebets-Zähler zählt, bleibt erhalten und stört Zikir nicht', () async {
+    final dua = kDuaList.firstWhere((d) => d.hasCounter);
+    final first = await createController();
+    first.incrementDua(dua);
+    first.incrementDua(dua);
+    first.decrementDua(dua);
+    expect(first.duaCountOf(dua), 1);
+    expect(first.totalCount, 0);
+
+    final second = await createController();
+    expect(second.duaCountOf(dua), 1);
+  });
+
+  test('Gebet ohne Zähler lässt sich nicht hochzählen', () async {
+    final c = await createController();
+    final subhaneke = kDuaList.firstWhere((d) => d.id == 'subhaneke');
+    c.incrementDua(subhaneke);
+    expect(c.duaCountOf(subhaneke), 0);
   });
 }

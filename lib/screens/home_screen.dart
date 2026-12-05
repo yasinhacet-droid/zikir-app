@@ -4,12 +4,14 @@ import '../state/zikir_controller.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_top_bar.dart';
 import '../widgets/confirm_dialog.dart';
+import '../widgets/dua_card.dart';
 import '../widgets/gradient_background.dart';
 import '../widgets/vibration_toggle.dart';
 import '../widgets/zikir_card.dart';
 import 'counter_screen.dart';
+import 'dua_screen.dart';
 
-/// Übersicht aller Zikir.
+/// Übersicht: oben die Zikir, darunter die Gebete.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.controller});
 
@@ -19,7 +21,7 @@ class HomeScreen extends StatelessWidget {
     final confirmed = await showConfirmDialog(
       context,
       title: 'Alle zurücksetzen?',
-      message: 'Alle Zähler werden auf 0 gesetzt.',
+      message: 'Alle Zähler (Zikir und Gebete) werden auf 0 gesetzt.',
       confirmLabel: 'Alle zurücksetzen',
     );
     if (confirmed) controller.resetAll();
@@ -29,6 +31,17 @@ class HomeScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => CounterScreen(
+          controller: controller,
+          initialIndex: index,
+        ),
+      ),
+    );
+  }
+
+  void _openDua(BuildContext context, int index) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DuaScreen(
           controller: controller,
           initialIndex: index,
         ),
@@ -57,30 +70,71 @@ class HomeScreen extends StatelessWidget {
             listenable: controller,
             builder: (context, _) {
               final items = controller.items;
+              final duas = controller.duas;
+
+              final children = <Widget>[
+                _Header(
+                  total: controller.totalCount,
+                  completed: controller.completedCount,
+                  itemCount: items.length,
+                ),
+                const _SectionTitle(icon: Icons.blur_circular, text: 'Zikir'),
+                for (var i = 0; i < items.length; i++)
+                  ZikirCard(
+                    zikir: items[i],
+                    count: controller.countOf(items[i]),
+                    progress: controller.progressOf(items[i]),
+                    onTap: () => _openCounter(context, i),
+                  ),
+                if (duas.isNotEmpty) ...[
+                  const _SectionTitle(icon: Icons.menu_book, text: 'Gebete'),
+                  for (var i = 0; i < duas.length; i++)
+                    DuaCard(
+                      dua: duas[i],
+                      count: controller.duaCountOf(duas[i]),
+                      onTap: () => _openDua(context, i),
+                    ),
+                ],
+              ];
+
               return ListView.separated(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                itemCount: items.length + 1,
+                itemCount: children.length,
                 separatorBuilder: (_, __) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    return _Header(
-                      total: controller.totalCount,
-                      completed: controller.completedCount,
-                      itemCount: items.length,
-                    );
-                  }
-                  final zikir = items[index - 1];
-                  return ZikirCard(
-                    zikir: zikir,
-                    count: controller.countOf(zikir),
-                    progress: controller.progressOf(zikir),
-                    onTap: () => _openCounter(context, index - 1),
-                  );
-                },
+                itemBuilder: (_, index) => children[index],
               );
             },
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.icon, required this.text});
+
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, left: 4),
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.gold, size: 20),
+          const SizedBox(width: 8),
+          Text(
+            text,
+            style: const TextStyle(
+              color: AppColors.gold,
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 0.5,
+            ),
+          ),
+        ],
       ),
     );
   }
