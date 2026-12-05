@@ -4,7 +4,7 @@ Android-App (iPhone als Web-App) zum Zählen von Zikir. Ohne Login, alle Daten b
 
 ## Funktionen
 - 11 vordefinierte Zikir mit arabischem Text, Umschrift, deutscher Bedeutung und Zielanzahl
-- Gebete (Sübhaneke, İsm-i Azam aus Hadith) mit Okunuş, Bedeutung, „Wann & wie oft“ und optionalem Zähler
+- Gebete (Sübhaneke, İsm-i Azam aus Hadith, lange İsm-i Azam Duası) mit Okunuş, Bedeutung, „Wann & wie oft“ und optionalem Zähler
 - Antippen zum Zählen, goldener Fortschrittsring, Fortschrittsbalken in der Übersicht
 - Wischen zwischen Zikir, „Weiter“-Button nach Erreichen des Ziels (Tesbihat: 66 Ya Allah, 11 Salawat, 33/33/33)
 - −1 (Vertipper korrigieren), Reset einzeln und gesamt (mit Rückfrage)

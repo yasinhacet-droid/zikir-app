@@ -83,6 +83,7 @@ void main() {
     expect(byId['subhaneke']!.hasCounter, isFalse);
     expect(byId['ismi_azam_mennan']!.target, 11);
     expect(byId['ismi_azam_ehad']!.target, 11);
+    expect(byId['ismi_azam_uzun']!.target, 11);
     final ids = kDuaList.map((d) => d.id).toList();
     expect(ids.toSet().length, ids.length);
   });
